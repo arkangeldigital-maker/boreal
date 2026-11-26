@@ -17,7 +17,17 @@
     ['proyectos', 'Proyectos', 'proyectos'],
     ['contacto', 'Contacto', 'contacto'],
   ];
-  const navHTML = links.map(([h, t, k]) => `<a href="${h}"${k === page ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('');
+  // Landing de Plan Norte: menú propio con anclas a sus secciones
+  const isPlan = page === 'plan';
+  const planLinks = [
+    ['plan-norte#programa', 'El programa'],
+    ['plan-norte#incluye', 'Qué incluye'],
+    ['plan-norte#inversion', 'Inversión'],
+    ['plan-norte#preguntas', 'Preguntas'],
+  ];
+  const navHTML = isPlan
+    ? planLinks.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')
+    : links.map(([h, t, k]) => `<a href="${h}"${k === page ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('');
   const ctaText = page === 'sesion' ? 'Agenda una Sesión Norte' : 'Sesión Norte';
   // Logotipo Boreal: trazos del SVG oficial (boreal-text.svg), en currentColor para respetar el color de cada página.
   // ringO = sustituye la "o" por el aro 3D girando (loader). El segundo parámetro ya no se usa (era el grosor del trazo).
@@ -52,13 +62,21 @@
       <div class="container header__in">
         ${logo()}
         <nav class="nav" aria-label="Principal">${navHTML}</nav>
-        <a href="sesion-norte" class="btn btn--gold btn--sm">${ctaText} <span class="arr">→</span></a>
+        ${isPlan
+          ? '<a href="https://buy.stripe.com/REEMPLAZAR-PLAN-NORTE" class="btn btn--gold btn--sm" data-pago>Empezar <span class="arr">→</span></a>'
+          : `<div class="header__cta">
+          <a href="sesion-norte" class="btn btn--gold btn--sm">${ctaText} <span class="arr">→</span></a>
+          <a href="plan-norte" class="header__plan">Plan Norte</a>
+        </div>`}
         <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </header>
     <nav class="mnav" aria-label="Menú móvil">
-      ${links.map(([h, t, k], i) => `<a href="${h}" style="transition-delay:${.15 + i * .06}s"${k === page ? ' class="active"' : ''}>${t}</a>`).join('')}
-      <a href="sesion-norte" class="btn btn--gold">Sesión Norte <span class="arr">→</span></a>
+      ${(isPlan ? planLinks : links).map(([h, t, k], i) => `<a href="${h}" style="transition-delay:${.15 + i * .06}s"${k && k === page ? ' class="active"' : ''}>${t}</a>`).join('')}
+      ${isPlan
+        ? '<a href="https://buy.stripe.com/REEMPLAZAR-PLAN-NORTE" class="btn btn--gold" data-pago>Empezar <span class="arr">→</span></a>'
+        : `<a href="sesion-norte" class="btn btn--gold">Sesión Norte <span class="arr">→</span></a>
+      <a href="plan-norte" class="btn btn--line">Plan Norte <span class="arr">→</span></a>`}
       <img class="mnav__ring" src="${fig('fullcolor')}" alt="">
     </nav>`);
 
@@ -84,12 +102,13 @@
           <div class="footer__contact reveal" style="--d:.12s">
             ${isContact ? sinergia.replace('EN SINERGIA CON', '<i>En sinergia con</i>') : ''}
             <a href="mailto:hola@borealmarketing.mx"><span class="ic">${ico.mail}</span>hola@borealmarketing.mx</a>
-            <a href="https://wa.me/522291445559" target="_blank" rel="noopener"><span class="ic">${ico.wa}</span>(229) 144 55 59</a>
+            <a href="https://wa.me/522295481068" target="_blank" rel="noopener"><span class="ic">${ico.wa}</span>(229) 548 10 68</a>
             ${socials}
           </div>
           <div class="footer__brand reveal" style="--d:.2s">${logo()}${isContact ? '' : sinergia}<p class="footer__tag">Estrategia. Dirección. Crecimiento.</p></div>
         </div>
         <nav class="footer__nav" aria-label="Pie">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
+        <div class="footer__prog"><a href="plan-norte"><small>Programa</small>Plan Norte</a><a href="sesion-norte">Sesión Norte</a></div>
         <p class="footer__legal"><a href="assets/legal/aviso-de-privacidad.pdf?v=202610191217" target="_blank" rel="noopener">Aviso de privacidad</a> <a href="assets/legal/politica-de-cookies.pdf?v=202610191217" target="_blank" rel="noopener">Política de cookies</a> <a href="assets/legal/aviso-legal-y-terminos.pdf?v=202610191217" target="_blank" rel="noopener">Aviso legal y términos</a> · © ${new Date().getFullYear()}</p>
       </div>
     </footer>`);
@@ -143,11 +162,25 @@
   /* ---------- Header + barra de progreso + parallax ---------- */
   const header = $('.header'), bar = $('.progress');
   const par = $$('[data-speed]');
-  let lastY = scrollY, ticking = false;
+  let lastY = scrollY, ticking = false, anchorHold = 0;
+  if (isPlan) document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="plan-norte#"]');
+    if (!a) return;
+    const t = document.getElementById(a.getAttribute('href').split('#')[1]);
+    if (!t) return;
+    e.preventDefault();
+    closeMenu();
+    anchorHold = Date.now() + 600; // se renueva mientras siga el scroll (ver onScroll)
+    header.classList.add('hidden');
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + t.id);
+  });
   function onScroll() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     header.classList.toggle('scrolled', y > 30);
-    header.classList.toggle('hidden', y > 400 && y > lastY && !body.classList.contains('menu-open'));
+    // al ir a una sección desde el menú de la landing, el header se queda oculto durante el scroll
+    if (Date.now() < anchorHold) { header.classList.add('hidden'); anchorHold = Date.now() + 250; }
+    else header.classList.toggle('hidden', y > 400 && y > lastY && !body.classList.contains('menu-open'));
     lastY = y;
     bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     if (!reduce) par.forEach(el => {
