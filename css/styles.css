@@ -1693,6 +1693,7 @@ body.on-dark .header__plan:hover,body.on-dark .header__plan:focus-visible{backgr
 .pn-alt h3{font:700 clamp(22px,calc(2 * var(--vw)),30px)/1.15 var(--head);margin:0 0 10px;color:#2a1f4d}
 .pn-alt p{margin:0;color:#4a4066}
 .pn-alt .btn small{font-size:.8em;font-weight:400;opacity:.85}
+.faq2 .acc--pn{margin-top:clamp(28px,calc(3 * var(--vw)),44px)}
 /* Footer: accesos a Plan Norte y Sesión Norte */
 .footer__prog{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
 .footer__prog a{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border:1.5px solid #4b4278;border-radius:99px;font:700 14px/1 var(--head);color:#cfc8e6;transition:border-color .3s,color .3s}
