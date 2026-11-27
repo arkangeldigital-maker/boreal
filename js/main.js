@@ -65,8 +65,8 @@
         ${isPlan
           ? '<a href="https://buy.stripe.com/REEMPLAZAR-PLAN-NORTE" class="btn btn--gold btn--sm" data-pago>Empezar <span class="arr">→</span></a>'
           : `<div class="header__cta">
-          <a href="sesion-norte" class="btn btn--gold btn--sm">${ctaText} <span class="arr">→</span></a>
           <a href="plan-norte" class="header__plan">Plan Norte</a>
+          <a href="sesion-norte" class="btn btn--gold btn--sm">${ctaText} <span class="arr">→</span></a>
         </div>`}
         <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
