@@ -63,7 +63,7 @@
         ${logo()}
         <nav class="nav" aria-label="Principal">${navHTML}</nav>
         ${isPlan
-          ? '<a href="https://buy.stripe.com/REEMPLAZAR-PLAN-NORTE" class="btn btn--gold btn--sm" data-pago>Empezar <span class="arr">→</span></a>'
+          ? '<a href="plan-norte#comprar" class="btn btn--gold btn--sm" data-pago>Empezar <span class="arr">→</span></a>'
           : `<div class="header__cta">
           <a href="plan-norte" class="header__plan">Plan Norte</a>
           <a href="sesion-norte" class="btn btn--gold btn--sm">${ctaText} <span class="arr">→</span></a>
@@ -74,7 +74,7 @@
     <nav class="mnav" aria-label="Menú móvil">
       ${(isPlan ? planLinks : links).map(([h, t, k], i) => `<a href="${h}" style="transition-delay:${.15 + i * .06}s"${k && k === page ? ' class="active"' : ''}>${t}</a>`).join('')}
       ${isPlan
-        ? '<a href="https://buy.stripe.com/REEMPLAZAR-PLAN-NORTE" class="btn btn--gold" data-pago>Empezar <span class="arr">→</span></a>'
+        ? '<a href="plan-norte#comprar" class="btn btn--gold" data-pago>Empezar <span class="arr">→</span></a>'
         : `<a href="sesion-norte" class="btn btn--gold">Sesión Norte <span class="arr">→</span></a>
       <a href="plan-norte" class="btn btn--line">Plan Norte <span class="arr">→</span></a>`}
       <img class="mnav__ring" src="${fig('fullcolor')}" alt="">
@@ -454,44 +454,11 @@
     }));
   }
 
-  /* ---------- Quiz Sesión Norte ---------- */
+  /* ---------- Quiz Sesión Norte: ventana con el Diagnóstico Boreal (LeadConnector, en sesion-norte.html) ---------- */
   const modal = $('#quiz');
   function closeModal() { if (modal) { modal.classList.remove('open'); body.style.overflow = ''; } }
   if (modal) {
-    const Q = [
-      { q: '¿En qué etapa está tu marca?', o: [['Tengo una idea o producto por lanzar', 'l'], ['Mi negocio funciona, pero el marketing está disperso', 'n'], ['Tengo equipo y quiero dirección senior', 'm']] },
-      { q: '¿Qué te falta hoy?', o: [['Claridad: no sé cuál es el siguiente paso', 'n'], ['Una base estratégica sólida (oferta, mensaje, buyer)', 'b'], ['Ejecución coordinada de un lanzamiento', 'l']] },
-      { q: '¿Cómo prefieres avanzar?', o: [['Una sesión enfocada de 90 minutos', 'n'], ['Acompañamiento con sesiones periódicas', 'm'], ['Que Boreal lidere el proyecto integral', 'l']] },
-    ];
-    const R = {
-      n: ['Sesión Norte', 'Necesitas claridad antes de invertir. En 90 minutos ordenamos prioridades y trazamos tu ruta de 30 días.', 'sesion-norte', 'Pagar y agendar Sesión Norte', '2'],
-      b: ['Blueprint Boreal', 'Tu marca necesita una base estratégica sólida. Empezamos con la Sesión Norte y construimos tu blueprint en 2 a 3 semanas.', 'servicios#blueprint', 'Conocer Blueprint Boreal', '1'],
-      l: ['Lanzamiento Integral', 'Estás listo para salir al mercado con todo. El primer paso obligatorio es la Sesión Norte.', 'servicios#lanzamiento', 'Ver Lanzamiento Integral', '3'],
-      m: ['Mentorías personalizadas', 'Tu equipo puede ejecutar; necesitas dirección senior y control de calidad.', 'servicios#mentorias', 'Ver Mentorías', '4'],
-    };
-    const box = $('.quiz', modal);
-    let step = 0, votes = [];
-    const render = () => {
-      if (step < Q.length) {
-        const s = Q[step];
-        box.innerHTML = `<span class="eyebrow">Pregunta ${step + 1} de ${Q.length}</span><div class="quiz__bar"><i style="width:${(step / Q.length) * 100}%"></i></div>
-          <div class="quiz__step"><h3 id="quiz-t">${s.q}</h3><div class="quiz__opts">${s.o.map(([t, v]) => `<button data-v="${v}">${t}</button>`).join('')}</div></div>`;
-        requestAnimationFrame(() => { const i = $('.quiz__bar i', box); if (i) i.style.width = `${((step + .35) / Q.length) * 100}%`; });
-      } else {
-        const tally = votes.reduce((a, v) => (a[v] = (a[v] || 0) + 1, a), {});
-        const best = Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0];
-        const [t, d, h, c, f] = R[best];
-        box.innerHTML = `<div class="quiz__res quiz__step"><img src="${fig(f)}" alt=""><span class="eyebrow">Te recomendamos</span><h3 id="quiz-t">${t}</h3><p>${d}</p>
-          <a class="btn btn--gold" href="${h}">${c} <span class="arr">→</span></a><p style="margin-top:14px"><button class="link" data-restart>Volver a empezar</button></p></div>`;
-      }
-    };
-    box.addEventListener('click', e => {
-      const b = e.target.closest('[data-v]');
-      if (b) { votes.push(b.dataset.v); step++; render(); }
-      if (e.target.closest('[data-restart]')) { step = 0; votes = []; render(); }
-      if (e.target.closest('a')) closeModal();
-    });
-    $$('[data-quiz]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); step = 0; votes = []; render(); modal.classList.add('open'); body.style.overflow = 'hidden'; setTimeout(() => $('.quiz button', modal)?.focus(), 300); }));
+    $$('[data-quiz]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); modal.classList.add('open'); body.style.overflow = 'hidden'; }));
     $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
   }
 

@@ -1843,3 +1843,14 @@ body.on-dark .header__plan:hover,body.on-dark .header__plan:focus-visible{backgr
 }
 /* Plan Norte: al ir a una sección desde el menú, queda pegada arriba (el header se oculta al bajar) */
 .pn [id]{scroll-margin-top:0}
+/* Plan Norte: formulario de compra (LeadConnector) */
+.pn-buy{background:var(--pn-lav);text-align:center}
+.pn-buy .pn-kicker{justify-content:center;color:#6b5f8a}
+.pn-buy h2{color:var(--pn-ink)}
+.pn-buy__sub{margin:-10px 0 30px;color:var(--pn-text);font-size:clamp(15px,calc(1.2 * var(--vw)),17px)}
+.pn-buy__form{max-width:640px;margin:0 auto;padding:clamp(10px,calc(1.4 * var(--vw)),20px);border-radius:24px;background:#fff;border:1px solid #e3e0ec;text-align:left}
+.pn-buy__form iframe{display:block;min-height:789px}
+/* Sesión Norte: ventana del Diagnóstico Boreal (quiz de LeadConnector) */
+.quiz-box{width:min(100%,820px);padding:clamp(16px,calc(2 * var(--vw)),28px) clamp(10px,calc(1.5 * var(--vw)),20px) 10px}
+.quiz-box .bd{padding-top:24px}
+.quiz-box iframe{display:block}

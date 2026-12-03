@@ -16,7 +16,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="Sesión estratégica 1:1 de 90 minutos con Karen Santiago. Claridad para definir el siguiente paso de tu marca. Inversión $6,500 + IVA MXN.">
 <meta name="theme-color" content="#16102b">
 <link rel="icon" href="assets/fig/fullcolor.webp">
-<link rel="stylesheet" href="css/styles.css?v=202611261900">
+<link rel="stylesheet" href="css/styles.css?v=202612031545">
 </head>
 <body data-page="sesion" class="on-dark">
 <!-- Google Tag Manager (noscript) -->
@@ -190,14 +190,219 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 <!-- QUIZ -->
-<div class="modal" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
+<div class="modal" id="quiz" role="dialog" aria-modal="true" aria-label="Diagnóstico Boreal">
   <div class="modal__bg" data-close></div>
-  <div class="modal__box">
+  <div class="modal__box quiz-box">
     <button class="modal__x" data-close aria-label="Cerrar">×</button>
-    <div class="quiz"></div>
+    <!-- Diagnóstico Boreal (LeadConnector): código de boreal-diagnostico-codigo-completo.html, sin cambios -->
+<style>.bd{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1C1A3D;max-width:760px;margin:0 auto;padding:40px 20px 0;text-align:center}.bd h1{font-size:34px;line-height:1.2;margin:0 0 12px;font-weight:800}.bd p{font-size:17px;color:#4a4766;margin:0 0 8px}.bd .calc{display:none;margin:16px 0;font-weight:700;color:#5B4396}@media(max-width:600px){.bd h1{font-size:27px}}</style>
+<div class="bd"><h1>Diagnóstico Boreal (60 segundos): tu siguiente mejor paso</h1><p>Responde estas 10 preguntas y te diremos cuál es tu mejor ruta hoy: Plan Norte, Sesión Norte, Mentoría o Lanzamiento Integral.</p><p id="boreal-calc" class="calc">Calculando tu siguiente mejor paso…</p></div>
+<iframe src="https://api.leadconnectorhq.com/widget/quiz/VvXZFflMhgFajewKHPGO" style="width:100%;min-height:520px;border:none" id="inline-VvXZFflMhgFajewKHPGO" data-layout="{'id':'INLINE'}" data-form-id="VvXZFflMhgFajewKHPGO" title="Diagnóstico Boreal"></iframe>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+<script>
+
+/* ===== Router Diagnóstico Boreal =====
+Lee las respuestas del quiz (q1..q10) desde la URL, calcula puntajes PN/SN/M/LI,
+aplica gates y desempates del spec final, y redirige al resultado.
+>>> Cambia aquí las URLs de resultado cuando el embudo tenga dominio. <<< */
+var BOREAL_RESULT_URLS = {
+PN: "https://quiz.borealmarketing.mx/diagnostico-expres",
+SN: "https://quiz.borealmarketing.mx/sesion-norte",
+M:  "https://quiz.borealmarketing.mx/evaluacion-de-ejecucion",
+LI: "https://quiz.borealmarketing.mx/lanzamiento-integral"
+};
+var BOREAL_QUIZ = {
+q1: [["Ya existe", {M:2, LI:2, SN:1}], ["Está listo", {M:1, LI:2, SN:1}], ["Está en desarrollo", {SN:2, PN:1}], ["Solo es idea", {PN:3, SN:1}]],
+q2: [["Lanzar o relanzar", {LI:2, M:2, SN:1}], ["Ordenar marca", {SN:3}], ["Escalar ventas", {M:2, SN:1, LI:1}], ["Solo necesito ejecución", {PN:1, SN:1}, ["EJEC_ONLY"]]],
+q3: [["Muy clara", {M:2, LI:1}], ["Más o menos", {SN:3}], ["No está claro", {SN:3, PN:1}]],
+q4: [["Sí, existe", {M:2, LI:1}], ["Hay ideas", {SN:2, PN:1}], ["No, vamos", {SN:2, PN:2}]],
+q5: [["Sí, tenemos equipo", {M:3}], ["Tenemos algo", {SN:2, LI:1}], ["No, necesitamos", {LI:3, SN:1}]],
+q6: [["0", {SN:2, M:1, LI:1}], ["31", {M:2, LI:2, SN:1}], ["3", {PN:1, SN:1, M:1}], ["6", {PN:2, SN:1}]],
+q7: [["Sí, ventas", {M:2, LI:2}], ["Parcialmente", {M:1, LI:1, SN:1}], ["No, dependemos", {SN:2, PN:1}, ["DIG_ONLY"]]],
+q8: [["Busco un socio", {LI:2, M:2, SN:1}], ["Necesito ordenar", {SN:2, PN:1}], ["Urge", {PN:2}, ["SURVIVAL"]]],
+q9: [["Menos de", {PN:3}, ["LOW_BUDGET"]], ["$20", {SN:2, M:1}], ["$80", {M:2, LI:2}], ["$250", {LI:3}]],
+q10: [["Listo", {SN:3, M:1, LI:1}], ["Depende", {SN:2, PN:1}], ["Prefiero", {PN:3}]]
+};
+function borealNorm(s) {
+return String(s || "").replace(/[‒-―]/g, "-").trim().toLowerCase();
+}
+function borealOptionIndex(q, value) {
+var v = borealNorm(value);
+if (!v) return -1;
+var opts = BOREAL_QUIZ[q];
+if (q === "q6") {
+if (v.indexOf("0-30") === 0) return 0;
+if (v.indexOf("31-90") === 0) return 1;
+if (v.indexOf("3-6") === 0) return 2;
+if (v.indexOf("6+") === 0) return 3;
+return -1;
+}
+if (q === "q9") {
+if (v.indexOf("menos") === 0) return 0;
+if (v.indexOf("$20") === 0) return 1;
+if (v.indexOf("$80") === 0) return 2;
+if (v.indexOf("$250") === 0) return 3;
+return -1;
+}
+for (var i = 0; i < opts.length; i++) {
+if (v.indexOf(borealNorm(opts[i][0])) === 0) return i;
+}
+return -1;
+}
+function borealCompute(answers) {
+var score = {PN:0, SN:0, M:0, LI:0};
+var perQ = {};
+var flags = {};
+var idx = {};
+Object.keys(BOREAL_QUIZ).forEach(function (q) {
+var i = borealOptionIndex(q, answers[q]);
+idx[q] = i;
+perQ[q] = {PN:0, SN:0, M:0, LI:0};
+if (i < 0) return;
+var opt = BOREAL_QUIZ[q][i];
+Object.keys(opt[1]).forEach(function (r) { score[r] += opt[1][r]; perQ[q][r] = opt[1][r]; });
+(opt[2] || []).forEach(function (f) { flags[f] = true; });
+});
+var A = 0, B = 1, C = 2, D = 3, route = null, reason = "";
+if (flags.LOW_BUDGET && flags.SURVIVAL) { route = "PN"; reason = "gate1"; }
+else if (flags.EJEC_ONLY && idx.q3 === A && idx.q4 === A) { route = "M"; reason = "gate2"; }
+else if (idx.q5 === C && (idx.q2 === A || idx.q2 === C) && (idx.q9 === C || idx.q9 === D)) { route = "LI"; reason = "gate3"; }
+else if (idx.q3 === B || idx.q3 === C) {
+route = (idx.q10 === C && idx.q9 === A) ? "PN" : "SN"; reason = "gate4";
+}
+if (!route) {
+var order = ["PN", "SN", "M", "LI"];
+var max = Math.max(score.PN, score.SN, score.M, score.LI);
+var tied = order.filter(function (r) { return score[r] === max; });
+route = tied[0]; reason = "max";
+if (tied.length > 1) {
+reason = "tiebreak";
+var t = borealBreak(tied, perQ.q3, "SN");
+if (t.length > 1) t = borealBreak(t, perQ.q5, null, ["M", "LI"]);
+if (t.length > 1) t = borealBreak(t, perQ.q9, "LI");
+if (t.length > 1) {
+var pref = ["SN", "M", "LI", "PN"];
+t.sort(function (a, b) { return pref.indexOf(a) - pref.indexOf(b); });
+}
+route = t[0];
+}
+}
+return {route: route, reason: reason, score: score, flags: Object.keys(flags), idx: idx};
+}
+function borealBreak(tied, qScores, favored, pair) {
+var cand = tied;
+if (pair) {
+var inPair = tied.filter(function (r) { return pair.indexOf(r) >= 0; });
+if (inPair.length < 2) return tied;
+var best = Math.max(qScores[pair[0]], qScores[pair[1]]);
+var keep = inPair.filter(function (r) { return qScores[r] === best; });
+if (keep.length === 1) return tied.filter(function (r) { return pair.indexOf(r) < 0 || r === keep[0]; });
+return tied;
+}
+var maxQ = Math.max.apply(null, cand.map(function (r) { return qScores[r]; }));
+var top = cand.filter(function (r) { return qScores[r] === maxQ; });
+if (top.length > 1 && favored && top.indexOf(favored) >= 0) return [favored];
+return top;
+}
+var BOREAL_TEXTS = {"q1": ["Ya existe y vende (quiero lanzarlo mejor o reposicionarlo)", "Está listo pero aún no se lanza", "Está en desarrollo (faltan piezas clave)", "Solo es idea (aún no aterrizamos)"], "q2": ["Lanzar o relanzar un producto/servicio", "Ordenar marca, mensaje y posicionamiento antes de invertir", "Escalar ventas con campañas (Meta/Google) con un plan claro", "Solo necesito ejecución puntual (web / anuncios / redes)"], "q3": ["Muy clara", "Más o menos (mensajes dispersos)", "No está claro / estamos redefiniendo"], "q4": ["Sí, existe y lo seguimos", "Hay ideas, pero no una ruta clara", "No, vamos reaccionando"], "q5": ["Sí, tenemos equipo y necesitamos dirección/feedback", "Tenemos algo, pero es limitado", "No, necesitamos apoyo externo para ejecutar"], "q6": ["0–30 días", "31–90 días", "3–6 meses", "6+ meses"], "q7": ["Sí, ventas estables fuera de digital (B2B, referidos, distribuidores, físico)", "Parcialmente", "No, dependemos casi por completo de digital"], "q8": ["Busco un socio estratégico que guíe y ayude a ejecutar con método", "Necesito ordenar primero; luego invierto con más seguridad", "Urge “vender ya” porque el negocio lo necesita este mes"], "q9": ["Menos de $20,000 MXN", "$20,000 – $80,000 MXN", "$80,000 – $250,000 MXN", "$250,000+ MXN"], "q10": ["Listo(a) para invertir en una sesión estratégica 1:1", "Depende del valor/entregables (necesito claridad antes)", "Prefiero empezar con algo guiado y más accesible"]};
+function borealGo(answers, origen) {
+var r = borealCompute(answers);
+console.log("[Boreal router]", origen, r);
+try { localStorage.setItem("boreal_ruta", r.route); } catch (e) {}
+var url = BOREAL_RESULT_URLS[r.route];
+var keep = new URLSearchParams();
+keep.set("ruta", r.route);
+keep.set("score_PN", r.score.PN); keep.set("score_SN", r.score.SN);
+keep.set("score_M", r.score.M); keep.set("score_LI", r.score.LI);
+if (r.flags.length) keep.set("flags", r.flags.join(","));
+window.location.replace(url + (url.indexOf("?") >= 0 ? "&" : "?") + keep.toString());
+}
+function borealFromValues(values) {
+var answers = {}, found = 0;
+values.forEach(function (v) {
+var s = String(v).trim();
+Object.keys(BOREAL_TEXTS).forEach(function (q) {
+if (!answers[q] && BOREAL_TEXTS[q].indexOf(s) >= 0) { answers[q] = s; found++; }
+});
+});
+return found ? answers : null;
+}
+function borealCollect(obj, out) {
+if (obj === null || obj === undefined) return out;
+if (typeof obj === "string") { out.push(obj); return out; }
+if (Array.isArray(obj)) { obj.forEach(function (x) { borealCollect(x, out); }); return out; }
+if (typeof obj === "object") { Object.keys(obj).forEach(function (k) { borealCollect(obj[k], out); }); }
+return out;
+}
+var borealDone = false;
+window.addEventListener("message", function (ev) {
+if (borealDone) return;
+var d = ev.data;
+if (!Array.isArray(d) || d[0] !== "set-sticky-contacts") return;
+var payload = d[2];
+try { payload = typeof payload === "string" ? JSON.parse(payload) : payload; } catch (e) {}
+var answers = borealFromValues(borealCollect(payload, []));
+if (!answers) { console.warn("[Boreal router] Mensaje sin respuestas reconocibles", payload); var c = document.getElementById("boreal-calc"); if (c) { c.style.display = "block"; c.innerHTML = 'Recibimos tus datos. <a href="' + BOREAL_RESULT_URLS.SN + '">Ver tu siguiente paso</a>'; } return; }
+borealDone = true;
+var box = document.getElementById("boreal-calc"); if (box) box.style.display = "block";
+borealGo(answers, "postMessage");
+});
+(function () {
+var p = new URLSearchParams(window.location.search);
+var answers = {}, found = 0;
+Object.keys(BOREAL_QUIZ).forEach(function (q) { answers[q] = p.get(q) || ""; if (answers[q]) found++; });
+if (found > 0) { borealDone = true; borealGo(answers, "url"); }
+})();
+</script>
+<script>
+/* ===== Envío al CRM (workflow "Diagnóstico Boreal → Oportunidad con ruta") ===== */
+var BOREAL_WEBHOOK = "https://services.leadconnectorhq.com/hooks/3AJmqTQkuOTyPjtCTNou/webhook-trigger/7d77d19c-0f1d-412f-b873-986a06165170";
+var BOREAL_NOMBRES = {PN: "Plan Norte", SN: "Sesión Norte", M: "Mentoría", LI: "Lanzamiento Integral"};
+var BOREAL_TAGS = {PN: "diagnostico-plan-norte", SN: "diagnostico-sesion-norte", M: "diagnostico-mentoria", LI: "diagnostico-lanzamiento-integral"};
+var borealContacto = {};
+window.addEventListener("message", function (ev) {
+var d = ev.data;
+if (!Array.isArray(d) || d[0] !== "set-sticky-contacts") return;
+var p = d[2];
+try { p = typeof p === "string" ? JSON.parse(p) : p; } catch (e) {}
+(function walk(o) {
+if (!o || typeof o !== "object") return;
+Object.keys(o).forEach(function (k) {
+var v = o[k], kl = k.toLowerCase();
+if (typeof v === "string") {
+if (!borealContacto.email && kl.indexOf("email") >= 0 && v.indexOf("@") > 0) borealContacto.email = v;
+if (!borealContacto.nombre && (kl === "full_name" || kl === "name" || kl === "nombre")) borealContacto.nombre = v;
+} else { walk(v); }
+});
+})(p);
+}, true);
+var borealGoOriginal = borealGo;
+borealGo = function (answers, origen) {
+if (!borealContacto.email) { return borealGoOriginal(answers, origen); }
+var r = borealCompute(answers);
+var orden = ["PN", "SN", "M", "LI"].sort(function (a, b) { return r.score[b] - r.score[a]; });
+var body = {
+email: borealContacto.email,
+nombre: borealContacto.nombre || "",
+ruta: r.route,
+ruta_nombre: BOREAL_NOMBRES[r.route],
+etiqueta: BOREAL_TAGS[r.route],
+score_PN: r.score.PN, score_SN: r.score.SN, score_M: r.score.M, score_LI: r.score.LI,
+flags: r.flags.join(","),
+motivo: r.reason,
+resumen: BOREAL_NOMBRES[r.route] + " (" + orden.map(function (k) { return k + r.score[k]; }).join(" · ") + ")"
+};
+var done = false;
+function go() { if (done) return; done = true; borealGoOriginal(answers, origen); }
+try {
+fetch(BOREAL_WEBHOOK, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body), keepalive: true}).then(go, go);
+} catch (e) { go(); }
+setTimeout(go, 2500);
+};
+</script>
   </div>
 </div>
 
-<script src="js/main.js?v=202611261900"></script>
+<script src="js/main.js?v=202612031545"></script>
 </body>
 </html>
