@@ -17,7 +17,7 @@
     ['proyectos', 'Proyectos', 'proyectos'],
     ['contacto', 'Contacto', 'contacto'],
   ];
-  // Landing de Plan Norte: menú propio con anclas a sus secciones
+  // Landing de Plan Norte: menú propio con anclas solo en escritorio; el menú móvil es el mismo en todo el sitio
   const isPlan = page === 'plan';
   const planLinks = [
     ['plan-norte#programa', 'El programa'],
@@ -28,7 +28,7 @@
   const navHTML = isPlan
     ? planLinks.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')
     : links.map(([h, t, k]) => `<a href="${h}"${k === page ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('');
-  const ctaText = page === 'sesion' ? 'Agenda una Sesión Norte' : 'Sesión Norte';
+  const ctaText = 'Sesión Norte';
   // Logotipo Boreal: trazos del SVG oficial (boreal-text.svg), en currentColor para respetar el color de cada página.
   // ringO = sustituye la "o" por el aro 3D girando (loader). El segundo parámetro ya no se usa (era el grosor del trazo).
   const LOGO = {
@@ -72,11 +72,9 @@
       </div>
     </header>
     <nav class="mnav" aria-label="Menú móvil">
-      ${(isPlan ? planLinks : links).map(([h, t, k], i) => `<a href="${h}" style="transition-delay:${.15 + i * .06}s"${k && k === page ? ' class="active"' : ''}>${t}</a>`).join('')}
-      ${isPlan
-        ? '<a href="plan-norte#comprar" class="btn btn--gold" data-pago>Empezar <span class="arr">→</span></a>'
-        : `<a href="sesion-norte" class="btn btn--gold">Sesión Norte <span class="arr">→</span></a>
-      <a href="plan-norte" class="btn btn--line">Plan Norte <span class="arr">→</span></a>`}
+      ${links.map(([h, t, k], i) => `<a href="${h}" style="transition-delay:${.15 + i * .06}s"${k === page ? ' class="active"' : ''}>${t}</a>`).join('')}
+      <a href="sesion-norte" class="btn btn--gold">Sesión Norte <span class="arr">→</span></a>
+      <a href="plan-norte" class="btn btn--line">Plan Norte <span class="arr">→</span></a>
       <img class="mnav__ring" src="${fig('fullcolor')}" alt="">
     </nav>`);
 
