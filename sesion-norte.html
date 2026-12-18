@@ -16,7 +16,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="Sesión estratégica 1:1 de 90 minutos con Karen Santiago. Claridad para definir el siguiente paso de tu marca. Inversión $6,500 + IVA MXN.">
 <meta name="theme-color" content="#16102b">
 <link rel="icon" href="assets/fig/fullcolor.webp">
-<link rel="stylesheet" href="css/styles.css?v=202612031900">
+<link rel="stylesheet" href="css/styles.css?v=202612091830">
 </head>
 <body data-page="sesion" class="on-dark">
 <!-- Google Tag Manager (noscript) -->
@@ -404,5 +404,51 @@ setTimeout(go, 2500);
 </div>
 
 <script src="js/main.js?v=202612031900"></script>
+<!-- Boreal · Indicador de carga para el quiz dentro de la ventana #quiz
+     Pegar justo ANTES de </body>, después del iframe del quiz y de form_embed.js.
+     Muestra "Cargando el diagnóstico…" mientras GoHighLevel termina de cargar el quiz
+     y lo muestra en cuanto está listo (mensaje "iframeLoaded" del propio quiz).
+     No mueve ni recarga el iframe y no cambia su tamaño. -->
+<style>
+  .bq-busy > iframe.bq-frame{position:absolute!important;visibility:hidden;pointer-events:none}
+  .bq-loading{display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:320px;color:#5B4396;font:600 15px/1.4 Inter,system-ui,sans-serif}
+  .bq-busy > .bq-loading{display:flex}
+  .bq-loading span{width:34px;height:34px;border-radius:50%;border:3px solid #E6E0F2;border-top-color:#5B4396;animation:bq-spin .8s linear infinite}
+  .bq-loading p{margin:0}
+  @keyframes bq-spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.bq-loading span{animation:none}}
+</style>
+<script>
+(function () {
+  var modal = document.getElementById('quiz');
+  var frame = modal && modal.querySelector('iframe[src*="VvXZFflMhgFajewKHPGO"]');
+  if (!frame) return;
+  var holder = frame.parentNode;
+
+  var box = document.createElement('div');
+  box.className = 'bq-loading';
+  box.setAttribute('role', 'status');
+  box.innerHTML = '<span aria-hidden="true"></span><p>Cargando el diagnóstico…</p>';
+  holder.insertBefore(box, frame);   // el indicador va antes; el iframe no se mueve
+  frame.classList.add('bq-frame');
+
+  var timer;
+  function loading() {
+    holder.classList.add('bq-busy');
+    clearTimeout(timer);
+    timer = setTimeout(ready, 10000); // respaldo: nunca dejar el quiz oculto más de 10 s
+  }
+  function ready() { clearTimeout(timer); holder.classList.remove('bq-busy'); }
+
+  loading();
+  // GoHighLevel recarga el iframe una vez al iniciar: cada carga vuelve a mostrar el indicador
+  frame.addEventListener('load', loading);
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow) return;
+    var d = e.data, k = Array.isArray(d) ? d[0] : d;
+    if (k === 'iframeLoaded') ready();
+  });
+})();
+</script>
 </body>
 </html>
